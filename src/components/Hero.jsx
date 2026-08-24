@@ -78,19 +78,7 @@ export default function Hero() {
         }}
       />
 
-      {/* Vertical Golden Guide Line */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 'clamp(20px, 5vw, 64px)',
-          top: 0,
-          bottom: 0,
-          width: '1px',
-          background: 'rgba(245, 197, 24, 0.25)',
-          zIndex: 2,
-          pointerEvents: 'none'
-        }}
-      />
+
 
       {/* Right Vertical Location Label */}
       <div
