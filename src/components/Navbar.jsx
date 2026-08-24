@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Download } from 'lucide-react';
+import { Download, Sun, Moon } from 'lucide-react';
+import { useTheme } from '../hooks/useTheme';
 
 export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -74,6 +76,27 @@ export default function Navbar() {
             </a>
           </li>
         ))}
+        <li style={{ display: 'flex', alignItems: 'center' }}>
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle Theme"
+            style={{
+              background: 'none',
+              border: 'none',
+              color: 'var(--fg-2)',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '8px',
+              transition: 'color 0.2s',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--acc)')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--fg-2)')}
+          >
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+        </li>
         <li>
           <a
             href="/Rakesh_S_Resume.pdf"

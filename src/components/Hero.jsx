@@ -73,10 +73,7 @@ export default function Hero() {
           inset: 0,
           zIndex: 1,
           pointerEvents: 'none',
-          background: `
-            linear-gradient(to right, #000000 42%, rgba(0,0,0,0.45) 68%, transparent 95%),
-            linear-gradient(to top, #000000 10%, transparent 30%)
-          `
+          background: 'var(--veil-gradient)'
         }}
       />
 
@@ -179,7 +176,7 @@ export default function Hero() {
               lineHeight: 0.88,
               letterSpacing: '-0.03em',
               margin: 0,
-              color: '#FFFFFF'
+              color: 'var(--fg)'
             }}
           >
             RAKESH S
