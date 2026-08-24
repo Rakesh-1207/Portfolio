@@ -48,17 +48,40 @@ export default function Navbar() {
 
   return (
     <nav className={`nav ${isScrolled ? 'is-scrolled' : ''}`} id="site-nav">
-      {/* Brand / Logo */}
-      <a
-        href="#home"
-        onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
-        className="nav-logo"
-      >
-        <div className="nav-logo-mark">
-          <i className="dot" />
-        </div>
-        RAKESH S
-      </a>
+      {/* Brand / Logo & Theme Toggle Group */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <a
+          href="#home"
+          onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
+          className="nav-logo"
+        >
+          <div className="nav-logo-mark">
+            <i className="dot" />
+          </div>
+          RAKESH S
+        </a>
+
+        {/* Toggle Theme Button (always visible, left of menu items) */}
+        <button
+          onClick={toggleTheme}
+          aria-label="Toggle Theme"
+          style={{
+            background: 'none',
+            border: 'none',
+            color: 'var(--fg-2)',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '8px',
+            transition: 'color 0.2s',
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--acc)')}
+          onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--fg-2)')}
+        >
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+      </div>
 
       {/* Desktop Links */}
       <ul className={`nav-links ${mobileOpen ? 'is-open' : ''}`}>
@@ -88,42 +111,18 @@ export default function Navbar() {
         </li>
       </ul>
 
-      {/* Actions Group: Theme Toggler & Mobile Hamburger */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', zIndex: 510 }}>
-        {/* Toggle Theme Button (always visible) */}
-        <button
-          onClick={toggleTheme}
-          aria-label="Toggle Theme"
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--fg-2)',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '8px',
-            transition: 'color 0.2s',
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--acc)')}
-          onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--fg-2)')}
-        >
-          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
-
-        {/* Mobile Menu Hamburger */}
-        <button
-          className="nav-toggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(!mobileOpen)}
-          style={{ display: mobileOpen ? 'flex' : undefined }}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </div>
+      {/* Mobile Menu Hamburger */}
+      <button
+        className="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded={mobileOpen}
+        onClick={() => setMobileOpen(!mobileOpen)}
+        style={{ display: mobileOpen ? 'flex' : undefined }}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
     </nav>
   );
 }
