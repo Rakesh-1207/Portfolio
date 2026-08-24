@@ -93,7 +93,7 @@ export default function Projects({ onSelectProject }) {
                 key={project.id}
                 className="kurosawa-card"
                 style={{
-                  width: 'min(450px, 85vw)',
+                  width: 'calc(100vw - 2 * var(--gut))',
                   flexShrink: 0,
                   display: 'flex',
                   flexDirection: 'column',
@@ -167,7 +167,8 @@ export default function Projects({ onSelectProject }) {
                       fontSize: '14px',
                       color: 'var(--fg-2)',
                       lineHeight: 1.65,
-                      marginBottom: '24px'
+                      marginBottom: '24px',
+                      maxWidth: '650px'
                     }}
                   >
                     {project.description}
