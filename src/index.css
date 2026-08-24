@@ -568,3 +568,180 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--acc);
 }
+
+/* ===========================================================
+   STICKY STACK — ACHIEVEMENTS
+   =========================================================== */
+.stack-wrap {
+  position: relative;
+}
+
+.stack-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 560px;
+  background: var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stack-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.stack-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px var(--gut);
+  will-change: transform, opacity;
+}
+
+.stack-card {
+  width: 100%;
+  max-width: 980px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  padding: clamp(26px, 3.4vw, 44px) clamp(22px, 3.6vw, 52px);
+  display: grid;
+  grid-template-columns: 78px 1fr auto;
+  gap: 0 clamp(20px, 3vw, 44px);
+  align-items: start;
+  transition: border-color 0.35s ease;
+  border-radius: 2px;
+}
+
+.stack-item.on .stack-card {
+  border-top-color: var(--acc);
+  border-color: var(--fg-5);
+}
+
+.stack-num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(34px, 4.4vw, 54px);
+  line-height: 1;
+  color: #1e1e1e;
+  transition: color 0.4s ease;
+}
+
+.stack-item.on .stack-num {
+  color: var(--acc);
+}
+
+.stack-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.stack-title h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(20px, 3vw, 36px);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--fg);
+}
+
+.stack-title .issuer {
+  font-size: 12px;
+  color: var(--fg-3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stack-desc {
+  font-size: 14px;
+  color: var(--fg-2);
+  line-height: 1.75;
+  max-width: 56ch;
+}
+
+.stack-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.stack-badge {
+  font-family: var(--display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--panel-2);
+  color: var(--fg-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.stack-item.on .stack-badge {
+  border-color: var(--acc);
+  color: var(--acc);
+  background: rgba(245, 197, 24, 0.1);
+}
+
+/* Responsiveness (stack naturally on mobile) */
+@media (max-width: 900px) {
+  .stack-wrap {
+    height: auto !important;
+  }
+  .stack-stage {
+    position: static;
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+    padding: 0 0 clamp(72px, 10vw, 130px) 0;
+  }
+  .stack-area {
+    position: static;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .stack-item {
+    position: static;
+    transform: none !important;
+    opacity: 1 !important;
+    padding: 0;
+  }
+  .stack-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px;
+  }
+  .stack-side {
+    align-items: flex-start;
+  }
+  .stack-item.on .stack-badge {
+    border-color: var(--acc);
+    color: var(--acc);
+    background: rgba(245, 197, 24, 0.1);
+  }
+  /* On mobile, keep it "on" visually by default */
+  .stack-item .stack-num {
+    color: var(--acc);
+  }
+  .stack-card {
+    border-top-color: var(--acc);
+    border-color: var(--fg-5);
+  }
+}

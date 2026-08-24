@@ -1,5 +1,5 @@
-import React from 'react';
-import { Award, Trophy, Shield, CheckCircle } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 
 export default function Achievements() {
   const certifications = [
@@ -33,92 +33,103 @@ export default function Achievements() {
     }
   ];
 
+  const targetRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: targetRef
+  });
+
+  // Calculate normalized index over the vertical scroll runway.
+  // For 4 cards, the scroll offset range [0, 1] maps to index bounds [0, 2.5]
+  const scrollVal = useTransform(scrollYProgress, [0, 1], [0, 2.5]);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useMotionValueEvent(scrollVal, 'change', (val) => {
+    const idx = Math.min(certifications.length - 1, Math.floor(val));
+    setActiveIndex(idx >= 0 ? idx : 0);
+  });
+
   return (
-    <section id="achievements" className="section" style={{ background: 'var(--ink)', borderBottom: '1px solid var(--line)' }}>
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-head">
-          <span className="eyebrow">/ 04 CERTIFICATIONS &amp; AWARDS</span>
-          <h2 className="h-display h-lg">
-            CREDENTIALS <span className="outline">&amp; HACKATHONS</span>
-          </h2>
-          <p className="lede" style={{ marginTop: '16px' }}>
-            Verified technical certifications from Infosys &amp; NPTEL alongside national hackathon achievements.
-          </p>
-        </div>
+    <section ref={targetRef} id="achievements" className="stack-wrap" style={{ height: '350vh', background: 'var(--ink)', borderBottom: '1px solid var(--line)' }}>
+      <div className="stack-stage">
+        <div className="container" style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'center' }}>
+          {/* Section Header */}
+          <div className="section-head" style={{ flexShrink: 0, marginTop: '20px', marginBottom: '40px' }}>
+            <span className="eyebrow">/ 04 CERTIFICATIONS &amp; AWARDS</span>
+            <h2 className="h-display h-lg">
+              CREDENTIALS <span className="outline">&amp; HACKATHONS</span>
+            </h2>
+            <p className="lede" style={{ marginTop: '16px' }}>
+              Verified technical certifications from Infosys &amp; NPTEL alongside national hackathon achievements.
+            </p>
+          </div>
 
-        {/* Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '32px'
-          }}
-        >
-          {certifications.map((item, idx) => (
-            <div key={idx} className="kurosawa-card" style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                <span
+          {/* Stacking Area */}
+          <div className="stack-area">
+            {certifications.map((item, idx) => {
+              // Scroll-linked animation math mapping exactly to Kurosawa's site:
+              // - Slides in from 105% to 0% with an outExpo curve
+              // - Once settled, begins scaling down and lifting as subsequent cards stack on top of it.
+              const cardY = useTransform(scrollVal, (val) => {
+                const raw = val - idx;
+                if (raw <= -0.02) return '105%';
+                if (raw < 0.35) {
+                  const t = raw / 0.35;
+                  const e = t === 1 ? 1 : 1 - Math.pow(2, -10 * t); // outExpo
+                  return `${(1 - e) * 100}%`;
+                }
+                const behind = Math.max(0, val - idx - 0.35);
+                const lift = -behind * 30;
+                return `${lift}px`;
+              });
+
+              const cardScale = useTransform(scrollVal, (val) => {
+                const raw = val - idx;
+                if (raw < 0.35) return 1;
+                const behind = Math.max(0, val - idx - 0.35);
+                return Math.max(0.86, 1 - behind * 0.05);
+              });
+
+              const cardOpacity = useTransform(scrollVal, (val) => {
+                const raw = val - idx;
+                if (raw <= -0.02) return 0;
+                if (raw < 0.35) {
+                  return Math.min(1, Math.max(0, raw * 4));
+                }
+                return 1;
+              });
+
+              return (
+                <motion.div
+                  key={idx}
+                  className={`stack-item ${activeIndex === idx ? 'on' : ''}`}
                   style={{
-                    fontFamily: 'var(--display)',
-                    fontSize: '12px',
-                    fontWeight: 800,
-                    color: 'var(--acc)',
-                    letterSpacing: '0.2em'
+                    y: cardY,
+                    scale: cardScale,
+                    opacity: cardOpacity
                   }}
                 >
-                  {item.num}
-                </span>
-                <span
-                  style={{
-                    fontFamily: 'var(--display)',
-                    fontSize: '10px',
-                    fontWeight: 800,
-                    letterSpacing: '0.15em',
-                    textTransform: 'uppercase',
-                    padding: '4px 10px',
-                    borderRadius: '2px',
-                    background: 'var(--panel-2)',
-                    color: 'var(--fg-2)',
-                    border: '1px solid var(--line)'
-                  }}
-                >
-                  {item.badge}
-                </span>
-              </div>
+                  <div className="stack-card">
+                    {/* Column 1: Number */}
+                    <div className="stack-num">{item.num}</div>
 
-              <h3
-                style={{
-                  fontFamily: 'var(--display)',
-                  fontSize: '18px',
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
-                  color: 'var(--fg)',
-                  marginBottom: '6px'
-                }}
-              >
-                {item.title}
-              </h3>
+                    {/* Column 2: Details */}
+                    <div>
+                      <div className="stack-title">
+                        <h3>{item.title}</h3>
+                        <span className="issuer">{item.issuer}</span>
+                      </div>
+                      <p className="stack-desc">{item.desc}</p>
+                    </div>
 
-              <p
-                style={{
-                  fontFamily: 'var(--display)',
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  letterSpacing: '0.05em',
-                  color: 'var(--acc)',
-                  textTransform: 'uppercase',
-                  marginBottom: '16px'
-                }}
-              >
-                {item.issuer}
-              </p>
-
-              <p style={{ fontSize: '14px', color: 'var(--fg-2)', lineHeight: 1.6, margin: 0 }}>
-                {item.desc}
-              </p>
-            </div>
-          ))}
+                    {/* Column 3: Badge */}
+                    <div className="stack-side">
+                      <span className="stack-badge">{item.badge}</span>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
