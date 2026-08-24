@@ -39,12 +39,13 @@ export default function Hero() {
     <section id="home" className="hero-wrap" style={{ position: 'relative', background: 'var(--ink)', overflow: 'hidden' }}>
       {/* Background Bleed Portrait Image (Parallax Zoom Entrance Animation as in rafaelkurosawa.com) */}
       <div
+        className="hero-image-container"
         style={{
           position: 'absolute',
           top: 0,
           right: 0,
           bottom: 0,
-          width: '58%',
+          width: '46%',
           maxWidth: '850px',
           height: '100%',
           zIndex: 0,
@@ -59,7 +60,7 @@ export default function Hero() {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            objectPosition: 'center 62%',
+            objectPosition: 'center 55%',
             filter: 'grayscale(100%) contrast(1.08) brightness(0.95)',
             transform: `translateY(${scrollY * 0.22}px) scale(${1 + scrollY * 0.00035})`
           }}
