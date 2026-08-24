@@ -21,7 +21,7 @@ export default function App() {
   useScrollReveal();
 
   return (
-    <div style={{ minHeight: '100vh', width: '100%', maxWidth: '100%', overflowX: 'hidden', background: 'var(--ink)', color: 'var(--fg)' }}>
+    <div style={{ minHeight: '100vh', width: '100%', background: 'var(--ink)', color: 'var(--fg)' }}>
       {/* Custom Desktop Cursor & Noise Grain & Scroll Progress */}
       <CustomCursor />
 

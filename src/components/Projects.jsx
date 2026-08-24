@@ -8,6 +8,7 @@ export default function Projects({ onSelectProject }) {
   const targetRef = useRef(null);
   const trackRef = useRef(null);
   const [xRange, setXRange] = useState(0);
+  const [parentHeight, setParentHeight] = useState('300vh');
 
   useEffect(() => {
     const calculateWidth = () => {
@@ -15,6 +16,13 @@ export default function Projects({ onSelectProject }) {
         // Calculate the maximum horizontal translation
         const scrollAmount = trackRef.current.scrollWidth - window.innerWidth;
         setXRange(scrollAmount > 0 ? -scrollAmount : 0);
+        
+        // Dynamically size parent scroll container to match horizontal translation scroll length
+        if (scrollAmount > 0) {
+          setParentHeight(`${window.innerHeight + scrollAmount}px`);
+        } else {
+          setParentHeight('auto');
+        }
       }
     };
 
@@ -42,7 +50,7 @@ export default function Projects({ onSelectProject }) {
   const x = useTransform(scrollYProgress, [0, 1], [0, xRange]);
 
   return (
-    <section ref={targetRef} id="projects" style={{ position: 'relative', height: '300vh', background: 'var(--ink-2)' }}>
+    <section ref={targetRef} id="projects" style={{ position: 'relative', height: parentHeight, background: 'var(--ink-2)' }}>
       <div
         style={{
           position: 'sticky',
@@ -51,7 +59,6 @@ export default function Projects({ onSelectProject }) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          overflow: 'hidden',
           borderBottom: '1px solid var(--line)'
         }}
       >
