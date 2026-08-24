@@ -729,31 +729,8 @@ button {
   background: rgba(245, 197, 24, 0.1);
 }
 
-/* Responsiveness (stack naturally on mobile) */
+/* Responsiveness (maintain stacking animation on mobile, adjust inner card grids) */
 @media (max-width: 900px) {
-  .stack-wrap {
-    height: auto !important;
-  }
-  .stack-stage {
-    position: static;
-    height: auto;
-    min-height: auto;
-    overflow: visible;
-    padding: 0 0 clamp(72px, 10vw, 130px) 0;
-  }
-  .stack-area {
-    position: static;
-    overflow: visible;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .stack-item {
-    position: static;
-    transform: none !important;
-    opacity: 1 !important;
-    padding: 0;
-  }
   .stack-card {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -766,13 +743,5 @@ button {
     border-color: var(--acc);
     color: var(--acc);
     background: rgba(245, 197, 24, 0.1);
-  }
-  /* On mobile, keep it "on" visually by default */
-  .stack-item .stack-num {
-    color: var(--acc);
-  }
-  .stack-card {
-    border-top-color: var(--acc);
-    border-color: var(--fg-5);
   }
 }

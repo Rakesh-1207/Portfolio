@@ -76,27 +76,7 @@ export default function Navbar() {
             </a>
           </li>
         ))}
-        <li style={{ display: 'flex', alignItems: 'center' }}>
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle Theme"
-            style={{
-              background: 'none',
-              border: 'none',
-              color: 'var(--fg-2)',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '8px',
-              transition: 'color 0.2s',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--acc)')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--fg-2)')}
-          >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-        </li>
+
         <li>
           <a
             href="/Rakesh_S_Resume.pdf"
@@ -108,17 +88,42 @@ export default function Navbar() {
         </li>
       </ul>
 
-      {/* Mobile Menu Hamburger */}
-      <button
-        className="nav-toggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded={mobileOpen}
-        onClick={() => setMobileOpen(!mobileOpen)}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
+      {/* Actions Group: Theme Toggler & Mobile Hamburger */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', zIndex: 510 }}>
+        {/* Toggle Theme Button (always visible) */}
+        <button
+          onClick={toggleTheme}
+          aria-label="Toggle Theme"
+          style={{
+            background: 'none',
+            border: 'none',
+            color: 'var(--fg-2)',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '8px',
+            transition: 'color 0.2s',
+          }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--acc)')}
+          onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--fg-2)')}
+        >
+          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+
+        {/* Mobile Menu Hamburger */}
+        <button
+          className="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen(!mobileOpen)}
+          style={{ display: mobileOpen ? 'flex' : undefined }}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
     </nav>
   );
 }
