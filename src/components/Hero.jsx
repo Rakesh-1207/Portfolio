@@ -45,7 +45,7 @@ export default function Hero() {
           top: 0,
           right: 0,
           bottom: 0,
-          width: '46%',
+          width: '54%',
           maxWidth: '850px',
           height: '100%',
           zIndex: 0,
