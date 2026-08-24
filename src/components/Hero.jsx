@@ -60,7 +60,7 @@ export default function Hero() {
             height: '100%',
             objectFit: 'cover',
             objectPosition: 'center 62%',
-            filter: 'contrast(1.08) brightness(0.95)',
+            filter: 'grayscale(100%) contrast(1.08) brightness(0.95)',
             transform: `translateY(${scrollY * 0.22}px) scale(${1 + scrollY * 0.00035})`
           }}
         />
