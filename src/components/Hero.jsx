@@ -69,6 +69,7 @@ export default function Hero() {
 
       {/* Dark Gradient Veil Overlay - Left side text readability */}
       <div
+        className="hero-veil"
         style={{
           position: 'absolute',
           inset: 0,
@@ -104,60 +105,21 @@ export default function Hero() {
 
       {/* Main Hero Container */}
       <div
-        className="container"
+        className="container hero-container"
         style={{
           minHeight: '100vh',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'flex-end',
-          paddingTop: 'calc(var(--nav-h) + 60px)',
+          paddingTop: 'calc(var(--nav-h) + 20px)',
           paddingBottom: 'clamp(60px, 10vh, 100px)',
           position: 'relative',
           zIndex: 2
         }}
       >
-        {/* Available For Work Status Pill */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '40px', paddingLeft: '16px' }}>
-          <span
-            style={{
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              background: '#22C55E',
-              boxShadow: '0 0 10px #22C55E'
-            }}
-          />
-          <span
-            style={{
-              fontFamily: 'var(--display)',
-              fontSize: '10px',
-              fontWeight: 800,
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color: 'var(--fg-2)'
-            }}
-          >
-            AVAILABLE FOR OPPORTUNITIES
-          </span>
-        </div>
-
-        {/* Hero Headlines: Yellow Kicker ("BACHELOR OF TECHNOLOGY") & Main Name ("RAKESH S") */}
-        <div style={{ marginBottom: '28px' }}>
-          <span
-            style={{
-              display: 'block',
-              fontFamily: 'var(--display)',
-              fontSize: 'clamp(12px, 1.8vw, 20px)',
-              fontWeight: 800,
-              letterSpacing: '0.35em',
-              textTransform: 'uppercase',
-              color: 'var(--acc)',
-              marginBottom: '6px'
-            }}
-          >
-            BACHELOR OF TECHNOLOGY
-          </span>
-
+        <div className="hero-top-group">
+          {/* Hero Headlines: Main Name ("RAKESH S"), Yellow Degree ("BACHELOR OF TECHNOLOGY"), & Subtag */}
+          <div className="hero-headline-group" style={{ marginBottom: 'clamp(84px, 11vh, 130px)' }}>
           <h1
             className="h-display h-xl"
             style={{
@@ -171,14 +133,30 @@ export default function Hero() {
             RAKESH S
           </h1>
 
+          <span
+            style={{
+              display: 'block',
+              fontFamily: 'var(--display)',
+              fontSize: 'clamp(9.5px, 1vw, 12px)',
+              fontWeight: 800,
+              letterSpacing: '0.28em',
+              textTransform: 'uppercase',
+              color: 'var(--acc)',
+              marginTop: '14px',
+              marginBottom: '8px'
+            }}
+          >
+            BACHELOR OF TECHNOLOGY
+          </span>
+
           {/* Subtag line with bar indicator ("INFORMATION TECHNOLOGY · DREAMER") */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '20px' }}>
-            <span style={{ width: '32px', height: '2px', background: 'var(--acc)' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px' }}>
+            <span style={{ width: '22px', height: '2px', background: 'var(--acc)' }} />
             <p
               style={{
                 fontFamily: 'var(--display)',
                 fontWeight: 800,
-                fontSize: 'clamp(11px, 1.4vw, 15px)',
+                fontSize: 'clamp(9.5px, 0.95vw, 11.5px)',
                 letterSpacing: '0.08em',
                 color: 'var(--fg)',
                 textTransform: 'uppercase',
@@ -189,37 +167,40 @@ export default function Hero() {
             </p>
           </div>
         </div>
+        </div>
 
-        {/* Narrative Description Blurb */}
-        <p
-          className="lede"
-          style={{
-            marginBottom: '36px',
-            fontSize: 'clamp(14px, 1.5vw, 16px)',
-            color: 'var(--fg-2)',
-            maxWidth: '56ch',
-            lineHeight: 1.75
-          }}
-        >
-          To obtain an entry-level opportunity in the IT field where I can apply my technical knowledge, analytical skills, and passion for technology. Information Technology undergraduate at K S Rangasamy College of Technology.
-        </p>
-
-        {/* Action CTA Buttons */}
-        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
-          <a
-            href="/Rakesh_S_Resume.pdf"
-            download="Rakesh_S_Resume.pdf"
-            className="btn btn-primary"
+        <div className="hero-bottom-group">
+          {/* Narrative Description Blurb */}
+          <p
+            className="lede hero-lede"
+            style={{
+              marginBottom: '28px',
+              fontSize: 'clamp(11.5px, 1vw, 13px)',
+              color: 'var(--fg-2)',
+              maxWidth: '52ch',
+              lineHeight: 1.65
+            }}
           >
-            DOWNLOAD RESUME ↓
-          </a>
+            Information Technology undergraduate at K S Rangasamy College of Technology.
+          </p>
 
-          <button
-            onClick={() => scrollToSection('projects')}
-            className="btn btn-ghost"
-          >
-            /VIEW WORK
-          </button>
+          {/* Action CTA Buttons */}
+          <div className="hero-cta-group" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
+            <a
+              href="/Rakesh_S_Resume.pdf"
+              download="Rakesh_S_Resume.pdf"
+              className="btn btn-primary"
+            >
+              DOWNLOAD RESUME ↓
+            </a>
+
+            <button
+              onClick={() => scrollToSection('projects')}
+              className="btn btn-ghost"
+            >
+              /VIEW WORK
+            </button>
+          </div>
         </div>
       </div>
 

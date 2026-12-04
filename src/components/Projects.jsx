@@ -62,7 +62,7 @@ export default function Projects({ onSelectProject }) {
           borderBottom: '1px solid var(--line)'
         }}
       >
-        <div className="container" style={{ marginBottom: '40px' }}>
+        <div className="container project-section-head" style={{ marginBottom: '40px' }}>
           {/* Section Header */}
           <div className="section-head" style={{ marginBottom: 0 }}>
             <span className="eyebrow">/ 03 FEATURED WORK</span>
@@ -79,6 +79,7 @@ export default function Projects({ onSelectProject }) {
         <div style={{ width: '100%', overflow: 'hidden' }}>
           <motion.div
             ref={trackRef}
+            className="project-track"
             style={{
               x,
               display: 'flex',
@@ -91,7 +92,7 @@ export default function Projects({ onSelectProject }) {
             {PROJECTS_DATA.map((project, idx) => (
               <div
                 key={project.id}
-                className="kurosawa-card"
+                className="kurosawa-card project-card"
                 style={{
                   width: '80vw',
                   flexShrink: 0,
@@ -104,7 +105,7 @@ export default function Projects({ onSelectProject }) {
               >
                 <div>
                   {/* Index tag & badge */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                  <div className="project-card-meta" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                     <span
                       style={{
                         fontFamily: 'var(--display)',
@@ -135,6 +136,7 @@ export default function Projects({ onSelectProject }) {
                   </div>
 
                   <h3
+                    className="project-card-title"
                     style={{
                       fontFamily: 'var(--display)',
                       fontSize: '22px',
@@ -149,6 +151,7 @@ export default function Projects({ onSelectProject }) {
                   </h3>
 
                   <p
+                    className="project-card-subtitle"
                     style={{
                       fontFamily: 'var(--display)',
                       fontSize: '12px',
@@ -163,6 +166,7 @@ export default function Projects({ onSelectProject }) {
                   </p>
 
                   <p
+                    className="project-card-desc"
                     style={{
                       fontSize: '14px',
                       color: 'var(--fg-2)',
@@ -175,7 +179,7 @@ export default function Projects({ onSelectProject }) {
                   </p>
 
                   {/* Tech Pills */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
+                  <div className="project-card-tech" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
                     {project.technologies.map((tech, tIdx) => (
                       <span
                         key={tIdx}
@@ -198,6 +202,7 @@ export default function Projects({ onSelectProject }) {
 
                 {/* Footer Links */}
                 <div
+                  className="project-card-footer"
                   style={{
                     paddingTop: '16px',
                     borderTop: '1px solid var(--line)',

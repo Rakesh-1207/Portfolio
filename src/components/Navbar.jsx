@@ -20,7 +20,15 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const heroEl = document.getElementById('home');
+      const threshold = heroEl
+        ? heroEl.offsetHeight * 0.5
+        : window.innerHeight * 0.5;
+      const scrolled = window.scrollY >= threshold;
+      setIsScrolled(scrolled);
+      if (!scrolled) {
+        setMobileOpen(false);
+      }
 
       const scrollPos = window.scrollY + 180;
       for (let i = navLinks.length - 1; i >= 0; i--) {
@@ -32,61 +40,80 @@ export default function Navbar() {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   const scrollToSection = (id) => {
     setMobileOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      const yOffset = -72;
+      const yOffset = -88;
       const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
-  return (
-    <nav className={`nav ${isScrolled ? 'is-scrolled' : ''}`} id="site-nav">
-      {/* Brand / Logo & Theme Toggle Group */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <a
-          href="#home"
-          onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
-          className="nav-logo"
-        >
-          <div className="nav-logo-mark">
-            <i className="dot" />
-          </div>
-          RAKESH S
-        </a>
+  const leftNavIds = new Set(['home', 'about', 'skills']);
 
-        {/* Toggle Theme Button (always visible, left of menu items) */}
-        <button
-          onClick={toggleTheme}
-          aria-label="Toggle Theme"
-          style={{
-            background: 'none',
-            border: 'none',
-            color: 'var(--fg-2)',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '8px',
-            transition: 'color 0.2s',
-          }}
-          onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--acc)')}
-          onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--fg-2)')}
-        >
-          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
+  return (
+    <nav className={`nav ${isScrolled ? 'is-scrolled' : ''}`} id="site-nav" aria-hidden={!isScrolled}>
+      {/* Left Top Corner Group (Desktop: Name + /home, /about, /skills vertically; Mobile: Brand + Theme Toggle) */}
+      <div className="nav-left-col">
+        <div className="nav-brand-row">
+          <a
+            href="#home"
+            onClick={(e) => { e.preventDefault(); scrollToSection('home'); }}
+            className="nav-logo"
+          >
+            <div className="nav-logo-mark">
+              <i className="dot" />
+            </div>
+            RAKESH S
+          </a>
+
+          {/* Toggle Theme Button */}
+          <button
+            onClick={toggleTheme}
+            aria-label="Toggle Theme"
+            className="nav-theme-btn"
+          >
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+        </div>
+
+        <ul className="nav-corner-links nav-desktop-only">
+          {navLinks
+            .filter((item) => leftNavIds.has(item.id))
+            .map((item) => (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={activeSection === item.id ? 'active' : ''}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(item.id);
+                  }}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+        </ul>
       </div>
 
-      {/* Desktop Links */}
+      {/* Right Top Corner Links (Desktop: remaining links vertically; Mobile: full slide-out drawer) */}
       <ul className={`nav-links ${mobileOpen ? 'is-open' : ''}`}>
         {navLinks.map((item) => (
-          <li key={item.id}>
+          <li
+            key={item.id}
+            className={leftNavIds.has(item.id) ? 'nav-mobile-only' : undefined}
+          >
             <a
               href={`#${item.id}`}
               className={activeSection === item.id ? 'active' : ''}
@@ -102,8 +129,11 @@ export default function Navbar() {
 
         <li>
           <a
-            href="/Rakesh_S_Resume.pdf"
-            download="Rakesh_S_Resume.pdf"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('contact');
+            }}
             className="nav-cta"
           >
             Let's talk →
