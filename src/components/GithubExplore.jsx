@@ -70,7 +70,7 @@ function SemiCircleRepoCard({ repo, idx, activeProgress, radius, angleStep, card
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
           <span style={{ fontFamily: 'var(--display)', fontSize: '11px', fontWeight: 800, color: 'var(--acc)', letterSpacing: '0.15em' }}>
-            0{idx + 1} / REPO
+            {String(idx + 1).padStart(2, '0')} / REPO
           </span>
           <ExternalLink size={14} color="var(--fg-3)" />
         </div>
@@ -152,7 +152,7 @@ export default function GithubExplore() {
 
   const maxIndex = Math.max(repos.length - 1, 1);
   const activeProgress = useTransform(scrollYProgress, [0, 1], [0, maxIndex]);
-  const runwayHeight = `${Math.max(240, repos.length * 52)}vh`;
+  const runwayHeight = `${Math.min(520, Math.max(240, repos.length * 26))}vh`;
 
   return (
     <section
@@ -186,7 +186,7 @@ export default function GithubExplore() {
               OPEN SOURCE <span className="outline">&amp; CODE</span>
             </h2>
             <p className="lede" style={{ marginTop: '14px' }}>
-              Live public repositories fetched directly from GitHub profile @Rakesh-1207.
+              All {repos.length} public repositories fetched directly from GitHub profile @Rakesh-1207.
             </p>
           </div>
         </div>
