@@ -64,7 +64,7 @@ export default function Skills() {
 
       const gw = groupWidthRef.current;
       if (gw > 0 && !pausedRef.current && !reducedMotion) {
-        const speed = window.innerWidth <= 900 ? 28 : 34;
+        const speed = window.innerWidth <= 900 ? 40 : 48;
         let next = posRef.current + speed * dt;
         if (next >= gw * 2) {
           next -= gw;

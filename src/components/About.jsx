@@ -1,24 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Download, CheckCircle } from 'lucide-react';
+import { getAboutData, subscribeStore, recordResumeDownload } from '../utils/portfolioStore';
 
 export default function About() {
-  const highlights = [
-    {
-      num: '01 /',
-      title: 'Information Technology Foundations',
-      desc: 'Building software applications using Java, Spring Boot, MySQL, and React frontend interfaces.'
-    },
-    {
-      num: '02 /',
-      title: 'Real-World Systems & Projects',
-      desc: 'Engineered civic platforms (TVK Constituency Portal), healthcare applications (Life Flow), financial AI analyzers (AI StockChart Bot), and voice accessibility tools.'
-    },
-    {
-      num: '03 /',
-      title: 'Academic Distinction & Competitions',
-      desc: 'Maintaining 8.04 CGPA at K S Rangasamy College of Technology and participating in National Level Hackathons at KPR Institute.'
-    }
-  ];
+  const [aboutData, setAboutData] = useState(() => getAboutData());
+
+  useEffect(() => {
+    return subscribeStore(() => setAboutData(getAboutData()));
+  }, []);
+
+  const { photo, objective, name, role, collegeLine, bio, bullets, highlights } = aboutData;
 
   return (
     <section id="about" className="section" style={{ background: 'var(--ink-2)', borderBottom: '1px solid var(--line)' }}>
@@ -30,7 +21,7 @@ export default function About() {
             OBJECTIVE <span className="outline">&amp; VISION</span>
           </h2>
           <p className="lede" style={{ marginTop: '16px' }}>
-            To obtain an entry-level opportunity in the IT field where I can apply my technical knowledge, analytical skills, and passion for technology. I aim to learn from experienced professionals, contribute to organizational goals, and develop into a competent IT specialist.
+            {objective}
           </p>
         </div>
 
@@ -48,8 +39,8 @@ export default function About() {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '24px' }}>
                 <img
-                  src="/rakesh.jpg"
-                  alt="Rakesh S"
+                  src={photo}
+                  alt={name}
                   style={{
                     width: '84px',
                     height: '84px',
@@ -60,28 +51,23 @@ export default function About() {
                 />
                 <div>
                   <h3 style={{ fontFamily: 'var(--display)', fontSize: '20px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--fg)' }}>
-                    Rakesh S
+                    {name}
                   </h3>
                   <p style={{ fontSize: '13px', color: 'var(--acc)', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', margin: '4px 0 0 0' }}>
-                    3rd Year IT Engineering Student
+                    {role}
                   </p>
                   <p style={{ fontSize: '12px', color: 'var(--fg-3)', margin: '4px 0 0 0' }}>
-                    K S Rangasamy College of Tech · CGPA 8.04
+                    {collegeLine}
                   </p>
                 </div>
               </div>
 
               <p style={{ fontSize: '14px', color: 'var(--fg-2)', lineHeight: 1.7, marginBottom: '20px' }}>
-                3rd year B.Tech Information Technology student dedicated to writing clean code across web technologies, backend logic, relational databases, and interactive UI components.
+                {bio}
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '28px' }}>
-                {[
-                  'Java & Spring Boot Web Application Logic',
-                  'Interactive Single Page Applications with React & Vite',
-                  'Relational Database Management (MySQL & MongoDB)',
-                  'Python Automation & Voice File Reader Systems'
-                ].map((item, idx) => (
+                {bullets.map((item, idx) => (
                   <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', color: 'var(--fg-2)' }}>
                     <CheckCircle size={15} color="var(--acc)" />
                     <span>{item}</span>
@@ -94,6 +80,7 @@ export default function About() {
               <a
                 href="/Rakesh_S_Resume.pdf"
                 download="Rakesh_S_Resume.pdf"
+                onClick={() => recordResumeDownload('About Section')}
                 className="btn btn-primary"
                 style={{ width: '100%', justifyContent: 'center' }}
               >

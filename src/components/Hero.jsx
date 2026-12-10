@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { recordResumeDownload } from '../utils/portfolioStore';
 
 export default function Hero() {
   const [scrollY, setScrollY] = useState(0);
@@ -189,6 +190,7 @@ export default function Hero() {
             <a
               href="/Rakesh_S_Resume.pdf"
               download="Rakesh_S_Resume.pdf"
+              onClick={() => recordResumeDownload('Hero Section')}
               className="btn btn-primary"
             >
               DOWNLOAD RESUME ↓

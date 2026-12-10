@@ -1,6 +1,7 @@
 import React from 'react';
+import { recordResumeDownload } from '../utils/portfolioStore';
 
-export default function Footer() {
+export default function Footer({ onOpenAdmin }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -10,7 +11,7 @@ export default function Footer() {
       style={{
         background: 'var(--ink)',
         borderTop: '1px solid var(--line)',
-        padding: '60px 0 40px 0',
+        padding: '60px 0 28px 0',
         color: 'var(--fg)'
       }}
     >
@@ -29,7 +30,12 @@ export default function Footer() {
             <button onClick={scrollToTop} style={{ color: 'var(--fg-2)' }}>
               /Top ↑
             </button>
-            <a href="/Rakesh_S_Resume.pdf" download="Rakesh_S_Resume.pdf" style={{ color: 'var(--acc)' }}>
+            <a
+              href="/Rakesh_S_Resume.pdf"
+              download="Rakesh_S_Resume.pdf"
+              onClick={() => recordResumeDownload('Footer')}
+              style={{ color: 'var(--acc)' }}
+            >
               Download Resume ↓
             </a>
           </div>
@@ -50,6 +56,38 @@ export default function Footer() {
         >
           <span>© 2026 RAKESH S. ALL RIGHTS RESERVED.</span>
           <span>SYSTEM DESIGN // KUROSAWA STYLE</span>
+        </div>
+
+        {/* Subtle low-visibility admin trigger below footer */}
+        <div style={{ display: 'flex', justifyContent: 'center', paddingTop: '6px' }}>
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            aria-label="Admin Sign In"
+            style={{
+              background: 'transparent',
+              border: 'none',
+              padding: '4px 10px',
+              fontSize: '10px',
+              fontFamily: 'var(--display)',
+              fontWeight: 700,
+              letterSpacing: '0.16em',
+              color: 'var(--fg-3)',
+              opacity: 0.4,
+              cursor: 'pointer',
+              transition: 'opacity 0.25s ease, color 0.25s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.opacity = '0.95';
+              e.currentTarget.style.color = 'var(--acc)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.opacity = '0.4';
+              e.currentTarget.style.color = 'var(--fg-3)';
+            }}
+          >
+            Me
+          </button>
         </div>
       </div>
     </footer>

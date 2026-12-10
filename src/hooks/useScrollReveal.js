@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export function useScrollReveal() {
+export function useScrollReveal(key) {
   useEffect(() => {
     const observerCallback = (entries) => {
       entries.forEach((entry) => {
@@ -25,5 +25,5 @@ export function useScrollReveal() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [key]);
 }

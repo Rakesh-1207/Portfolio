@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Download, Send, MessageCircle, Phone, Mail } from 'lucide-react';
+import { recordWhatsAppContact, recordResumeDownload } from '../utils/portfolioStore';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -13,6 +14,12 @@ export default function Contact() {
     const messageText = `Hello Rakesh S,\n\nName: ${form.name}\nEmail: ${form.email}\nMessage: ${form.message}`;
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageText)}`;
 
+    recordWhatsAppContact({
+      source: 'Contact Form',
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim()
+    });
     setSubmitted(true);
     window.open(whatsappUrl, '_blank');
 
@@ -71,6 +78,7 @@ export default function Contact() {
                   href="https://wa.me/919363304215"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => recordWhatsAppContact({ source: 'Direct WhatsApp Link' })}
                   style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--ok)', fontWeight: 700 }}
                 >
                   <MessageCircle size={18} color="#22C55E" />
@@ -89,6 +97,7 @@ export default function Contact() {
               <a
                 href="/Rakesh_S_Resume.pdf"
                 download="Rakesh_S_Resume.pdf"
+                onClick={() => recordResumeDownload('Contact Section')}
                 className="btn btn-primary"
                 style={{ width: '100%', justifyContent: 'center' }}
               >
