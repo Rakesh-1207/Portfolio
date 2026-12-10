@@ -30,38 +30,40 @@
 
   --veil-gradient: linear-gradient(to right, #000000 42%, rgba(0,0,0,0.45) 68%, transparent 95%),
                    linear-gradient(to top, #000000 10%, transparent 30%);
-  --nav-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.1) 100%), rgba(16, 16, 20, 0.45);
-  --nav-glass-border: rgba(255, 255, 255, 0.22);
-  --nav-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.36), inset 0 -1px 1px rgba(255, 255, 255, 0.06), 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 10px rgba(0, 0, 0, 0.25);
+  --nav-bg: radial-gradient(120% 180% at 15% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.07) 100%), rgba(10, 10, 12, 0.22);
+  --nav-glass-border: rgba(255, 255, 255, 0.24);
+  --nav-glass-rim: linear-gradient(145deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.06) 65%, rgba(255, 255, 255, 0.42) 100%);
+  --nav-glass-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5), inset 0 -1px 1px rgba(255, 255, 255, 0.14), inset 0 0 18px rgba(255, 255, 255, 0.04), 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 html.light,
 html[data-theme='light'] {
-  --ink:      #FFFFFF;
-  --ink-2:    #FAFAFA;
-  --ink-3:    #F5F5F5;
-  --panel:    #F4F4F5;
-  --panel-2:  #E4E4E7;
+  --ink:      #E2E4E9;
+  --ink-2:    #D8DBE2;
+  --ink-3:    #CED2DA;
+  --panel:    #EBEDF0;
+  --panel-2:  #D1D5DD;
 
-  --acc:      #B48A04; /* Darker yellow/gold for high contrast on light backgrounds */
-  --acc-dim:  rgba(180, 138, 4, 0.15);
+  --acc:      #9E7702; /* Rich gold for crisp contrast on light gray backgrounds */
+  --acc-dim:  rgba(158, 119, 2, 0.16);
 
   --fg:       #111111; /* Dark text */
-  --fg-2:     #4B5563; /* Gray text */
-  --fg-3:     #6B7280;
-  --fg-4:     #9CA3AF;
-  --fg-5:     #E5E7EB;
+  --fg-2:     #374151; /* Slate gray body text */
+  --fg-3:     #4B5563;
+  --fg-4:     #6B7280;
+  --fg-5:     #9CA3AF;
 
-  --line:     #E4E4E7;
-  --line-2:   #F3F4F6;
+  --line:     #C7CCD6;
+  --line-2:   #D3D7E0;
 
-  --ok:       #16A34A; /* Darker green for light theme contrast */
+  --ok:       #15803D; /* Darker green for light gray theme contrast */
   
-  --veil-gradient: linear-gradient(to right, #FFFFFF 42%, rgba(255,255,255,0.45) 68%, transparent 95%),
-                   linear-gradient(to top, #FFFFFF 10%, transparent 30%);
-  --nav-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 55%, rgba(255, 255, 255, 0.62) 100%), rgba(245, 245, 247, 0.5);
-  --nav-glass-border: rgba(255, 255, 255, 0.8);
-  --nav-glass-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(0, 0, 0, 0.05), 0 14px 36px rgba(0, 0, 0, 0.1), 0 2px 10px rgba(0, 0, 0, 0.05);
+  --veil-gradient: linear-gradient(to right, #E2E4E9 42%, rgba(226,228,233,0.5) 68%, transparent 95%),
+                   linear-gradient(to top, #E2E4E9 10%, transparent 30%);
+  --nav-bg: radial-gradient(120% 180% at 15% 0%, rgba(255, 255, 255, 0.45) 0%, rgba(226, 228, 233, 0.14) 50%, rgba(240, 242, 246, 0.3) 100%), rgba(220, 223, 230, 0.34);
+  --nav-glass-border: rgba(255, 255, 255, 0.72);
+  --nav-glass-rim: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.4) 35%, rgba(209, 213, 221, 0.35) 65%, rgba(255, 255, 255, 0.78) 100%);
+  --nav-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(255, 255, 255, 0.42), inset 0 0 18px rgba(255, 255, 255, 0.16), 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 *, *::before, *::after {
@@ -494,12 +496,62 @@ button {
 }
 
 @media (max-width: 900px) {
+  .nav {
+    top: -84px;
+    left: 14px;
+    right: 14px;
+    height: 54px;
+    padding: 0 18px;
+    border: none;
+  }
+
+  .nav.is-scrolled {
+    top: 12px;
+  }
+
+  .nav::before {
+    border: none;
+  }
+
+  .nav.is-scrolled::before {
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px) saturate(215%) contrast(1.06) brightness(1.05);
+    -webkit-backdrop-filter: blur(14px) saturate(215%) contrast(1.06) brightness(1.05);
+    box-shadow: var(--nav-glass-shadow);
+  }
+
+  .nav::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    background: var(--nav-glass-rim);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 0.4s ease;
+  }
+
+  .nav.is-scrolled::after {
+    opacity: 1;
+  }
+
+  .nav-logo {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+  }
+
   .nav-desktop-only {
     display: none;
   }
 
   .nav-theme-btn {
-    padding: 8px;
+    padding: 6px;
   }
   html,
   body {
@@ -515,6 +567,8 @@ button {
 
   .nav-toggle {
     display: flex;
+    width: 36px;
+    height: 36px;
   }
 
   .nav-links {
@@ -524,9 +578,10 @@ button {
     bottom: 0;
     width: 280px;
     background: var(--nav-bg);
-    backdrop-filter: blur(26px) saturate(190%);
-    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    backdrop-filter: blur(18px) saturate(210%) brightness(1.04);
+    -webkit-backdrop-filter: blur(18px) saturate(210%) brightness(1.04);
     border-left: 1px solid var(--nav-glass-border);
+    box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.28), -12px 0 36px rgba(0, 0, 0, 0.35);
     flex-direction: column;
     align-items: flex-start;
     padding: 90px 32px 40px;
@@ -593,10 +648,10 @@ button {
   html[data-theme='light'] .hero-veil {
     background: linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(255, 255, 255, 0.2) 38%,
-      rgba(255, 255, 255, 0.28) 62%,
-      rgba(255, 255, 255, 0.9) 100%
+      rgba(226, 228, 233, 0.82) 0%,
+      rgba(226, 228, 233, 0.22) 38%,
+      rgba(226, 228, 233, 0.3) 62%,
+      rgba(226, 228, 233, 0.92) 100%
     ) !important;
   }
 
