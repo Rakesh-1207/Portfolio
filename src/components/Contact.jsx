@@ -1,10 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Download, Send, MessageCircle, Phone, Mail } from 'lucide-react';
-import { recordWhatsAppContact, recordResumeDownload } from '../utils/portfolioStore';
+import {
+  recordWhatsAppContact,
+  recordResumeDownload,
+  recordDirectMessage
+} from '../utils/portfolioStore';
 
 export default function Contact() {
+  const formRef = useRef(null);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedMode, setSubmittedMode] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -20,11 +25,28 @@ export default function Contact() {
       email: form.email.trim(),
       message: form.message.trim()
     });
-    setSubmitted(true);
+    setSubmittedMode('whatsapp');
     window.open(whatsappUrl, '_blank');
 
     setTimeout(() => {
-      setSubmitted(false);
+      setSubmittedMode(null);
+      setForm({ name: '', email: '', message: '' });
+    }, 4000);
+  };
+
+  const handleDirectSend = () => {
+    if (formRef.current && !formRef.current.reportValidity()) return;
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
+
+    recordDirectMessage({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      message: form.message.trim()
+    });
+    setSubmittedMode('direct');
+
+    setTimeout(() => {
+      setSubmittedMode(null);
       setForm({ name: '', email: '', message: '' });
     }, 4000);
   };
@@ -106,10 +128,10 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Interactive WhatsApp Form */}
+          {/* Interactive Contact Form */}
           <div className="kurosawa-card" style={{ padding: '32px' }}>
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              {submitted && (
+            <form ref={formRef} onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {submittedMode && (
                 <div
                   style={{
                     padding: '12px 16px',
@@ -121,7 +143,9 @@ export default function Contact() {
                     borderRadius: '2px'
                   }}
                 >
-                  ✓ Message prepared! Opening WhatsApp chat with Rakesh (+91 9363304215)...
+                  {submittedMode === 'direct'
+                    ? '✓ Message sent directly! Stored safely for Rakesh in the Admin Inbox.'
+                    : '✓ Message prepared! Opening WhatsApp chat with Rakesh (+91 9363304215)...'}
                 </div>
               )}
 
@@ -237,9 +261,23 @@ export default function Contact() {
                 />
               </div>
 
-              <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-                Send to WhatsApp <MessageCircle size={15} style={{ marginLeft: 6 }} />
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  style={{ flex: '1 1 180px', justifyContent: 'center' }}
+                >
+                  Send to WhatsApp <MessageCircle size={15} style={{ marginLeft: 6 }} />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDirectSend}
+                  className="btn btn-ghost"
+                  style={{ flex: '1 1 160px', justifyContent: 'center' }}
+                >
+                  Send Direct <Send size={15} style={{ marginLeft: 6 }} />
+                </button>
+              </div>
             </form>
           </div>
         </div>

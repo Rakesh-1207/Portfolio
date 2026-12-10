@@ -1,7 +1,9 @@
 const ANALYTICS_KEY = 'portfolio_admin_analytics_v1';
 const ABOUT_DATA_KEY = 'portfolio_admin_about_v1';
+const DIRECT_MESSAGES_KEY = 'portfolio_admin_direct_messages_v1';
 const SESSION_VISIT_KEY = 'portfolio_visit_recorded_v1';
 const STORE_EVENT = 'portfolio-store-updated';
+export const MAX_DIRECT_MESSAGES = 10;
 
 export const DEFAULT_ABOUT_DATA = {
   photo: '/rakesh.jpg',
@@ -145,6 +147,69 @@ export function recordResumeDownload(source = 'Portfolio') {
 
 export function resetAnalytics() {
   saveAnalytics({ ...DEFAULT_ANALYTICS });
+}
+
+export function getDirectMessages() {
+  try {
+    const raw = localStorage.getItem(DIRECT_MESSAGES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.slice(0, MAX_DIRECT_MESSAGES) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function recordDirectMessage({ name, email, message }) {
+  const currentMessages = getDirectMessages();
+  const timestamp = new Date().toISOString();
+  const newEntry = {
+    id: Date.now(),
+    name,
+    email,
+    message,
+    timestamp
+  };
+
+  // FIFO queue capped at 10 messages: evict the earliest-entered message when full
+  const nextMessages = [...currentMessages, newEntry].slice(-MAX_DIRECT_MESSAGES);
+  try {
+    localStorage.setItem(DIRECT_MESSAGES_KEY, JSON.stringify(nextMessages));
+  } catch {
+    // Ignore storage quota errors
+  }
+
+  const currentAnalytics = getAnalytics();
+  const activityEntry = {
+    id: Date.now() + 1,
+    type: 'direct-message',
+    detail: `Direct message from ${name}`,
+    timestamp
+  };
+
+  saveAnalytics({
+    ...currentAnalytics,
+    activityLogs: [activityEntry, ...currentAnalytics.activityLogs].slice(0, 40)
+  });
+}
+
+export function deleteDirectMessage(id) {
+  const next = getDirectMessages().filter((msg) => msg.id !== id);
+  try {
+    localStorage.setItem(DIRECT_MESSAGES_KEY, JSON.stringify(next));
+    notifyStoreUpdated();
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearDirectMessages() {
+  try {
+    localStorage.removeItem(DIRECT_MESSAGES_KEY);
+    notifyStoreUpdated();
+  } catch {
+    // Ignore storage errors
+  }
 }
 
 export function getAboutData() {

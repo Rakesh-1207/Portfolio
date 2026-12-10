@@ -15,12 +15,17 @@ import {
   Moon,
   Plus,
   Trash2,
-  ShieldCheck
+  ShieldCheck,
+  Inbox
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import {
   getAnalytics,
   resetAnalytics,
+  getDirectMessages,
+  deleteDirectMessage,
+  clearDirectMessages,
+  MAX_DIRECT_MESSAGES,
   getAboutData,
   saveAboutData,
   resetAboutData,
@@ -102,12 +107,16 @@ export default function AdminPage({ onBack }) {
   const [authError, setAuthError] = useState('');
 
   const [analytics, setAnalytics] = useState(() => getAnalytics());
+  const [directMessages, setDirectMessages] = useState(() => getDirectMessages());
   const [aboutForm, setAboutForm] = useState(() => getAboutData());
   const [saveNotice, setSaveNotice] = useState('');
   const [photoError, setPhotoError] = useState('');
 
   useEffect(() => {
-    const sync = () => setAnalytics(getAnalytics());
+    const sync = () => {
+      setAnalytics(getAnalytics());
+      setDirectMessages(getDirectMessages());
+    };
     return subscribeStore(sync);
   }, []);
 
@@ -434,6 +443,22 @@ export default function AdminPage({ onBack }) {
 
             <div className="kurosawa-card" style={{ padding: '24px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                <span className="eyebrow">DIRECT MESSAGES</span>
+                <Inbox size={18} color="var(--acc)" />
+              </div>
+              <div style={{ fontFamily: 'var(--display)', fontSize: '40px', fontWeight: 900, lineHeight: 1 }}>
+                {directMessages.length}
+                <span style={{ fontSize: '18px', color: 'var(--fg-3)', fontWeight: 700 }}>
+                  /{MAX_DIRECT_MESSAGES}
+                </span>
+              </div>
+              <p style={{ fontSize: '12px', color: 'var(--fg-3)', marginTop: '8px' }}>
+                FIFO inbox queue (max {MAX_DIRECT_MESSAGES} stored)
+              </p>
+            </div>
+
+            <div className="kurosawa-card" style={{ padding: '24px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
                 <span className="eyebrow">LOGGED EVENTS</span>
                 <Activity size={18} color="var(--acc)" />
               </div>
@@ -445,6 +470,89 @@ export default function AdminPage({ onBack }) {
               </p>
             </div>
           </div>
+        </section>
+
+        {/* Direct Contact Messages Section (FIFO Max 10) */}
+        <section className="kurosawa-card" style={{ padding: '28px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
+            <div>
+              <span className="eyebrow" style={{ display: 'block', marginBottom: '6px' }}>
+                / CONTACT MESSAGES · FIFO QUEUE (MAX {MAX_DIRECT_MESSAGES})
+              </span>
+              <h2 style={{ fontFamily: 'var(--display)', fontSize: '20px', fontWeight: 800, textTransform: 'uppercase' }}>
+                Direct Contact Messages ({directMessages.length}/{MAX_DIRECT_MESSAGES})
+              </h2>
+            </div>
+
+            {directMessages.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm('Clear all direct contact messages?')) {
+                    clearDirectMessages();
+                  }
+                }}
+                className="btn btn-ghost"
+                style={{ padding: '8px 14px', fontSize: '11px' }}
+              >
+                <Trash2 size={13} /> Clear All
+              </button>
+            )}
+          </div>
+
+          {directMessages.length === 0 ? (
+            <p style={{ fontSize: '13px', color: 'var(--fg-3)' }}>
+              No direct messages received yet. Visitors can submit via the &ldquo;Send Direct&rdquo; button in the Contact section.
+            </p>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
+              {[...directMessages].reverse().map((msg, idx) => (
+                <div
+                  key={msg.id}
+                  style={{
+                    padding: '16px',
+                    background: 'var(--panel-2)',
+                    border: '1px solid var(--line)',
+                    borderRadius: '3px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '10px'
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ fontFamily: 'var(--display)', fontSize: '13px', fontWeight: 800, color: 'var(--fg)' }}>
+                        {msg.name}
+                      </span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{ fontFamily: 'var(--display)', fontSize: '10px', fontWeight: 800, color: 'var(--acc)', letterSpacing: '0.1em' }}>
+                          #{directMessages.length - idx}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => deleteDirectMessage(msg.id)}
+                          aria-label="Delete message"
+                          style={{ color: 'var(--fg-3)', padding: '2px' }}
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    </div>
+                    <div style={{ fontSize: '12px', color: 'var(--acc)', marginTop: '2px', wordBreak: 'break-all' }}>
+                      {msg.email}
+                    </div>
+                    <p style={{ fontSize: '13px', color: 'var(--fg-2)', lineHeight: 1.55, marginTop: '10px' }}>
+                      {msg.message}
+                    </p>
+                  </div>
+                  <div style={{ fontSize: '10px', color: 'var(--fg-4)', borderTop: '1px solid var(--line)', paddingTop: '8px' }}>
+                    {formatTime(msg.timestamp)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Contact Attempts & Activity Feed */}
