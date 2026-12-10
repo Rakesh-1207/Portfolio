@@ -24,8 +24,71 @@ export default function Skills() {
     }
   ];
 
+  const renderCard = (cat, key) => (
+    <div key={key} className="kurosawa-card skills-marquee-card" style={{ display: 'flex', flexDirection: 'column' }}>
+      <span
+        style={{
+          fontFamily: 'var(--display)',
+          fontSize: '12px',
+          fontWeight: 800,
+          color: 'var(--acc)',
+          letterSpacing: '0.2em',
+          marginBottom: '10px'
+        }}
+      >
+        {cat.num}
+      </span>
+      <h3
+        style={{
+          fontFamily: 'var(--display)',
+          fontSize: '16px',
+          fontWeight: 800,
+          letterSpacing: '0.05em',
+          textTransform: 'uppercase',
+          color: 'var(--fg)',
+          marginBottom: '20px',
+          paddingBottom: '12px',
+          borderBottom: '1px solid var(--line)'
+        }}
+      >
+        {cat.title}
+      </h3>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: 'auto' }}>
+        {cat.skills.map((skill, sIdx) => (
+          <span
+            key={sIdx}
+            style={{
+              fontFamily: 'var(--display)',
+              fontSize: '12px',
+              fontWeight: 700,
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              padding: '8px 14px',
+              borderRadius: '3px',
+              background: 'var(--panel-2)',
+              border: '1px solid var(--line)',
+              color: 'var(--fg-2)',
+              transition: 'all 0.2s ease'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = 'var(--acc)';
+              e.currentTarget.style.color = 'var(--acc)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = 'var(--line)';
+              e.currentTarget.style.color = 'var(--fg-2)';
+            }}
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
-    <section id="skills" className="section" style={{ background: 'var(--ink)', borderBottom: '1px solid var(--line)' }}>
+    <section id="skills" className="section" style={{ background: 'var(--ink)', borderBottom: '1px solid var(--line)', overflow: 'hidden' }}>
       <div className="container">
         {/* Section Header */}
         <div className="section-head">
@@ -37,77 +100,17 @@ export default function Skills() {
             Comprehensive inventory of technical languages, frameworks, developer toolings, and domain proficiencies.
           </p>
         </div>
+      </div>
 
-        {/* Category Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '32px'
-          }}
-        >
-          {skillCategories.map((cat, idx) => (
-            <div key={idx} className="kurosawa-card" style={{ display: 'flex', flexDirection: 'column' }}>
-              <span
-                style={{
-                  fontFamily: 'var(--display)',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  color: 'var(--acc)',
-                  letterSpacing: '0.2em',
-                  marginBottom: '10px'
-                }}
-              >
-                {cat.num}
-              </span>
-              <h3
-                style={{
-                  fontFamily: 'var(--display)',
-                  fontSize: '16px',
-                  fontWeight: 800,
-                  letterSpacing: '0.05em',
-                  textTransform: 'uppercase',
-                  color: 'var(--fg)',
-                  marginBottom: '20px',
-                  paddingBottom: '12px',
-                  borderBottom: '1px solid var(--line)'
-                }}
-              >
-                {cat.title}
-              </h3>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: 'auto' }}>
-                {cat.skills.map((skill, sIdx) => (
-                  <span
-                    key={sIdx}
-                    style={{
-                      fontFamily: 'var(--display)',
-                      fontSize: '12px',
-                      fontWeight: 700,
-                      letterSpacing: '0.05em',
-                      textTransform: 'uppercase',
-                      padding: '8px 14px',
-                      borderRadius: '3px',
-                      background: 'var(--panel-2)',
-                      border: '1px solid var(--line)',
-                      color: 'var(--fg-2)',
-                      transition: 'all 0.2s ease'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = 'var(--acc)';
-                      e.currentTarget.style.color = 'var(--acc)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = 'var(--line)';
-                      e.currentTarget.style.color = 'var(--fg-2)';
-                    }}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+      {/* Auto-Scrolling Horizontal Marquee Cards */}
+      <div className="skills-marquee">
+        <div className="skills-marquee-track">
+          <div className="skills-marquee-group">
+            {skillCategories.map((cat, idx) => renderCard(cat, `a-${idx}`))}
+          </div>
+          <div className="skills-marquee-group" aria-hidden="true">
+            {skillCategories.map((cat, idx) => renderCard(cat, `b-${idx}`))}
+          </div>
         </div>
       </div>
     </section>

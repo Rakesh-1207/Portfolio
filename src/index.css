@@ -802,6 +802,55 @@ button {
   }
 }
 
+/* Skills Horizontal Auto-Scroll Marquee */
+.skills-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 6px 0;
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 42s linear infinite;
+  will-change: transform;
+}
+
+.skills-marquee:hover .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+.skills-marquee-group {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  padding-right: 28px;
+  flex-shrink: 0;
+}
+
+.skills-marquee-card {
+  width: clamp(310px, 28vw, 390px);
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .skills-marquee-track {
+    animation-duration: 34s;
+  }
+
+  .skills-marquee-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .skills-marquee-card {
+    width: min(80vw, 320px);
+  }
+}
+
 /* Hero Portrait Parallax & Entrance Animation */
 @keyframes heroPortraitEntrance {
   0% {
